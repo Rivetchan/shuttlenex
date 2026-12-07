@@ -1,0 +1,11 @@
+services:
+  shuttlenex:
+    build: .
+    container_name: shuttlenex
+    ports:
+      - "8090:8080"
+    restart: unless-stopped
+    environment:
+      RUST_LOG: info
+    volumes:
+      - ./static:/app/static
